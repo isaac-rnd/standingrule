@@ -268,6 +268,30 @@ def test_only_https_and_no_password_in_the_address(run, monkeypatch, site):
     assert code == 2 and "--site" in said and "secret-word" not in said
 
 
+OTHERS = ["https://collect.example", "collect.example", "https://example.atlassian.net.collect.example", "https://atlassian.net", "https://a.b.atlassian.net", "https://collect.example\\.atlassian.net", "https://collect.example%2f.atlassian.net",
+          "https://example.atlassian.net:8443", "https://api.github.com.collect.example", "https://api.github.com.", "https://api-github.com", "https://192.0.2.1", "https://[::1]"]
+
+
+@pytest.mark.parametrize("site", OTHERS)
+@pytest.mark.parametrize("source, args", [("confluence", ("--space", "RET")), ("jira", ("--jql", "project = RET")), ("github", ("--repo", "a/b", "--folder", "docs"))])
+def test_the_token_goes_to_the_source_itself_and_nowhere_else(run, monkeypatch, source, args, site):
+    """Until 27 December 2026 every https address was accepted, so a wrong one, typed by a tricked person or agent, would have received the token."""
+    monkeypatch.setattr(web.Web, "_ask", lambda *_: pytest.fail("the server was asked"))
+    code, said = run(source, site, *args)
+    assert code == 2 and "--site" in said
+
+
+def test_a_source_does_not_accept_the_address_of_the_other(run, monkeypatch):
+    monkeypatch.setattr(web.Web, "_ask", lambda *_: pytest.fail("the server was asked"))
+    assert run("github", "https://example.atlassian.net", "--repo", "a/b", "--folder", "docs")[0] == run("jira", "https://api.github.com", "--jql", "x")[0] == 2
+
+
+def test_the_right_addresses_are_accepted():
+    for text in ("example.atlassian.net", "https://Example.atlassian.net/", "https://example.atlassian.net:443", "https://my-shop-2.atlassian.net/wiki"):
+        assert web.address(text, web.ATLASSIAN).startswith("https://")
+    assert web.address("https://api.github.com", web.GITHUB) == "https://api.github.com"
+
+
 def test_a_proxy_never_sees_an_unencrypted_token(wiki, run, monkeypatch):
     proxy = Server(lambda path, query: {})
     monkeypatch.setenv("http_proxy", proxy.url), monkeypatch.setenv("no_proxy", ""), monkeypatch.setenv("NO_PROXY", "")

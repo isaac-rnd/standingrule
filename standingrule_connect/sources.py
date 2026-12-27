@@ -11,7 +11,7 @@ from pathlib import PurePosixPath
 from urllib.parse import quote
 
 from standingrule_connect import convert
-from standingrule_connect.web import Skip, Stop, Web, address, link_header, next_query, one_line, secret
+from standingrule_connect.web import ATLASSIAN, GITHUB, Skip, Stop, Web, address, link_header, next_query, one_line, secret
 
 LONGEST = 2_000_000                         # characters of one page
 FOR_AGENTS = {"readme", "agents", "claude", "gemini", "skill", "copilot-instructions"}      # files with a meaning of their own; as a rule page they would instruct an agent
@@ -48,7 +48,7 @@ class Confluence:
     KINDS = {"page": "pages", "folder": "folders", "whiteboard": "whiteboards", "database": "databases"}
 
     def __init__(self, a: Namespace) -> None:
-        self.site = address(a.site).removesuffix("/wiki")
+        self.site = address(a.site, ATLASSIAN).removesuffix("/wiki")
         self.web = _atlassian(a, self.site, "confluence", "It needs the rights search:confluence, read:page:confluence and read:content.metadata:confluence, and its account must be allowed to see the space.")
         self.cql = " and ".join(["type = page", *(f'{k} = "{_quoted(v)}"' for k, v in (("space", a.space), ("label", a.label)) if v), *([f"(ancestor = {a.tree} or id = {a.tree})"] if a.tree else [])])
         self.name = f"Confluence {self.site}, {self.cql}"
@@ -113,7 +113,7 @@ class Jira:
     """Jira Cloud: issues by JQL, with the description as text."""
 
     def __init__(self, a: Namespace) -> None:
-        self.site, self.jql = address(a.site), a.jql
+        self.site, self.jql = address(a.site, ATLASSIAN), a.jql
         self.web = _atlassian(a, self.site, "jira", "It needs the right read:jira-work, and its account must be allowed to see the project.")
         self.name = f"Jira {self.site}, {one_line(self.jql)}"
         self.notes: list[str] = []
@@ -151,7 +151,7 @@ class GitHub:
     def __init__(self, a: Namespace) -> None:
         if not re.fullmatch(r"[\w-][\w.-]*/[\w-][\w.-]*", a.repo, re.ASCII):
             raise Stop("--repo should look like owner/name.")
-        self.web = Web(address(a.site), "GITHUB_TOKEN", f"It needs read access to {'Issues' if a.label else 'Contents'} of {a.repo}, and nothing else.", secret("GITHUB_TOKEN"))
+        self.web = Web(address(a.site, GITHUB), "GITHUB_TOKEN", f"It needs read access to {'Issues' if a.label else 'Contents'} of {a.repo}, and nothing else.", secret("GITHUB_TOKEN"))
         self.repo, self.label, self.ref, self.folder = f"/repos/{a.repo}", a.label, a.ref, [x for x in (a.folder or "").split("/") if x not in ("", ".")]
         self.pages_at = ("https://github.com" if self.web.host == "api.github.com" else self.web.base) + f"/{a.repo}"
         self.name = f"GitHub {self.pages_at}, " + (f"issues with the label {one_line(a.label)}" if a.label else f"folder {'/'.join(self.folder) or '/'} at {a.ref}")

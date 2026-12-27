@@ -17,7 +17,7 @@ from urllib.error import HTTPError
 from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit
 from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
 
-LOCAL = ("127.0.0.1", "localhost")          # the only hosts that may be asked without HTTPS: test servers on this computer
+LOCAL = ("127.0.0.1", "localhost")          # test servers on this computer, the only ones that may be asked without HTTPS
 ATTEMPTS = 4
 LONGEST_WAIT = 120                          # seconds; whoever asks for more rest gets it, and the person a message
 SILENCE = 30                                # seconds without a sign of life
@@ -59,17 +59,24 @@ def one_line(s: object, limit: int = 200) -> str:
     return text if len(text) <= limit else text[:limit] + "..."
 
 
-def address(text: str) -> str:
-    """'https://example.atlassian.net' from what a person types."""
+ATLASSIAN = re.compile(r"[a-z0-9-]+\.atlassian\.net")                       # hosts that may get a token: nobody else can answer under these names
+GITHUB = re.compile(r"api\.github\.com")
+
+
+def address(text: str, allowed: re.Pattern) -> str:
+    """'https://example.atlassian.net' from what a person types. The token goes to this address, so only the hosts of the source itself are accepted; a tricked person or agent could type any other."""
     try:
         url = urlsplit(text if "//" in text else f"https://{text}")
-        host, _ = url.hostname, url.port
+        host, port = url.hostname, url.port
     except ValueError:
-        host = None
+        host = port = None
     if not host or "@" in url.netloc or url.query or url.fragment or not re.fullmatch(r"[\x21-\x7e]+", text):
         raise Stop("--site is not an address I can use. It should look like example.atlassian.net, without a name or password in it.")
     if url.scheme != "https" and not (url.scheme == "http" and host in LOCAL):
         raise Stop("--site must start with https://. Over http:// anybody on the way could read the token.")
+    if host not in LOCAL and (not allowed.fullmatch(host) or port not in (None, 443)):
+        known = "example.atlassian.net" if allowed is ATLASSIAN else "api.github.com"
+        raise Stop(f"--site: {one_line(url.netloc, 100)} is not an address like {known}. Nothing was sent there, because your token would have gone along. Servers of your own are not supported.")
     return f"{url.scheme}://{url.netloc.lower()}{url.path.rstrip('/')}"
 
 

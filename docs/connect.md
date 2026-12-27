@@ -106,7 +106,8 @@ Pictures, embedded pages and most macros can't become text. The report lists the
 | error 403 or 404 | the token or its account may not see this. The message names the scopes |
 | asks us to slow down, or to wait | run the same command later. It goes on where it stopped |
 | sends us on to another address | your site has moved. Give the new address; the token was not sent there |
+| is not an address like example.atlassian.net | the token goes only to Atlassian Cloud and GitHub themselves. With an address of your own (`wiki.example.com`), take the one that ends in `.atlassian.net` |
 
 Exit codes: 0 the run is complete, 2 it is not.
 
-**Safety in short:** only `https://`, only reading, at most four attempts per question, limits for time and size, no token in files or messages, nothing written outside the folder, no usage data sent to anybody. Text from the source is treated as text and never run.
+**Safety in short:** the token goes only to `*.atlassian.net`, `api.atlassian.com` and `api.github.com`, only over `https://` (a server on this very computer is allowed for tests), only reading, at most four attempts per question, limits for time and size, no token in files or messages, nothing written outside the folder, no usage data sent to anybody. Text from the source is treated as text and never run.
