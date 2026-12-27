@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.pyz binary
+*.png binary
+*.woff2 binary

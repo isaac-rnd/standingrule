@@ -1,0 +1,31 @@
+name: It should have told me, or it shouldn't have
+description: A finding that was wrong, late or missing, or a message you had to read twice
+body:
+  - type: markdown
+    attributes:
+      value: Everybody can read this page. Please replace the names, rules and numbers of your company with invented ones.
+  - type: textarea
+    id: happened
+    attributes:
+      label: What did it say, or not say?
+      description: The command, its output, and the page and comment it was about. Invented names are fine.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What would have helped you?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version and system
+      placeholder: 0.9.0, Python 3.12, Windows
+  - type: checkboxes
+    id: clean
+    attributes:
+      label: Before you send it
+      options:
+        - label: I have removed names, rules and numbers of my company
+          required: true

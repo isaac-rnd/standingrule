@@ -1,0 +1,20 @@
+// for a multibranch project that builds "Merging the pull request with the current target branch revision"
+pipeline {
+  agent any                            // needs Git and Python 3.10 or later
+  triggers { cron(env.BRANCH_NAME == 'main' ? 'H 4 * * 1' : '') }
+  stages {
+    stage('business-rules') {
+      when { anyOf { changeRequest(); branch 'main' } }
+      steps {
+        sh '''
+          set -eu
+          if [ -z "${CHANGE_TARGET:-}" ]; then sh tools/standingrule-check.sh; exit; fi
+          T=$(git rev-parse --verify "refs/remotes/origin/$CHANGE_TARGET")
+          git show "$T:tools/standingrule-check.sh" > "$WORKSPACE_TMP/standingrule-check.sh" 2>/dev/null || cp tools/standingrule-check.sh "$WORKSPACE_TMP/standingrule-check.sh"
+          sh "$WORKSPACE_TMP/standingrule-check.sh" "$T"
+        '''
+      }
+      post { always { archiveArtifacts artifacts: 'rules-review.md', allowEmptyArchive: true } }
+    }
+  }
+}

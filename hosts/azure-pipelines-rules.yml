@@ -1,0 +1,23 @@
+# then: Branch policies > Build validation > Add, set to Required
+trigger: none                          # pull requests on Azure Repos come from the branch policy, not from here
+schedules:
+  - cron: "17 4 * * 1"
+    displayName: weekly
+    branches: { include: [main] }
+    always: true
+pool: { vmImage: ubuntu-latest }
+steps:
+  - checkout: self
+    fetchDepth: 0
+    persistCredentials: true           # the script fetches the target branch
+  - bash: |
+      set -eu
+      if [ "$BUILD_REASON" != PullRequest ]; then sh tools/standingrule-check.sh; exit; fi
+      git fetch -q origin "+refs/heads/${SYSTEM_PULLREQUEST_TARGETBRANCH#refs/heads/}:refs/remotes/origin/rules-target"
+      T=$(git rev-parse --verify refs/remotes/origin/rules-target)
+      git show "$T:tools/standingrule-check.sh" > "$AGENT_TEMPDIRECTORY/standingrule-check.sh" 2>/dev/null || cp tools/standingrule-check.sh "$AGENT_TEMPDIRECTORY/standingrule-check.sh"
+      sh "$AGENT_TEMPDIRECTORY/standingrule-check.sh" "$T"
+    displayName: business-rules
+  - publish: rules-review.md
+    artifact: rules-review
+    condition: always()

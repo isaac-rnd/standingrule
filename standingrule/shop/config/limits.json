@@ -1,0 +1,4 @@
+{
+  "refund": {"review_above_cents": 25000},
+  "timeout_seconds": 30
+}

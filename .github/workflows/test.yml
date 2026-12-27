@@ -1,0 +1,45 @@
+name: test
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:                       # from release.yml
+permissions:
+  contents: read
+concurrency:
+  group: test-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    name: ${{ matrix.os }}, Python ${{ matrix.python }}${{ matrix.part && format(', part {0} of 3', matrix.part) || '' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-latest, python: "3.10"}
+          - {os: ubuntu-latest, python: "3.12"}
+          - {os: ubuntu-latest, python: "3.14"}
+          # Windows starts programs slowly, so three machines share the work. The third takes everything that the first two don't name.
+          - {os: windows-latest, python: "3.10", part: 1, tests: tests/test_attacks.py tests/test_branches.py}
+          - {os: windows-latest, python: "3.10", part: 2, tests: tests/test_histories.py tests/test_holds.py tests/test_check.py}
+          - {os: windows-latest, python: "3.10", part: 3, tests: tests --ignore=tests/test_attacks.py --ignore=tests/test_branches.py --ignore=tests/test_histories.py --ignore=tests/test_holds.py --ignore=tests/test_check.py}
+          - {os: windows-latest, python: "3.13", part: 1, tests: tests/test_attacks.py tests/test_branches.py}
+          - {os: windows-latest, python: "3.13", part: 2, tests: tests/test_histories.py tests/test_holds.py tests/test_check.py}
+          - {os: windows-latest, python: "3.13", part: 3, tests: tests --ignore=tests/test_attacks.py --ignore=tests/test_branches.py --ignore=tests/test_histories.py --ignore=tests/test_holds.py --ignore=tests/test_check.py}
+          - {os: macos-latest, python: "3.13"}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0    # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install pytest pytest-xdist pyyaml
+      - run: python -m pytest -q -n auto ${{ matrix.tests || 'tests' }}
+      - name: The same sources give the same file everywhere
+        run: python build_pyz.py
+      - name: The packed program on this system
+        run: python dist/standingrule.pyz demo demo-shop

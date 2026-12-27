@@ -1,0 +1,38 @@
+<main id="main">
+<section class="band redband"><div class="in">
+<h1>Write down one rule that must not get lost</h1>
+<p class="lead">A deadline, a fee, a limit, an exception for one customer. You get a message for your developers, an entry for your calendar and the page for the repository. What you type stays in this browser window and is gone when you close it.</p>
+</div></section>
+<section class="band"><div class="in">
+<noscript><p class="lead">This page puts the texts together with a script, and scripts are switched off here. <a href="docs/without-the-tool.html">The same by hand</a></p></noscript>
+<div class="demo" id="write" style="margin-top:0">
+<form autocomplete="off">
+<p>This is an example. <button type="button" id="empty">Write my own</button></p>
+<div class="field"><label for="title">What is it about?</label><input id="title" maxlength="120" value="Extra fee for small baskets"></div>
+<div class="field"><label for="text">What holds?</label><small>For whom, how much, how long. One or two sentences.</small><textarea id="text">Orders below 40 euros cost 4.90 euros extra.</textarea></div>
+<div class="field"><label for="example">An example on the border</label><small>The last day that still counts, the first cent too much.</small><textarea id="example">A basket of 39.99 euros costs 4.90 extra, one of 40.00 euros costs nothing.</textarea></div>
+<div class="field"><label for="owner">Who decides this?</label><small>Better a function than a person: people change jobs.</small><input id="owner" maxlength="80" value="Sales"></div>
+<div class="pair"><div class="field"><label for="start">First day</label><input id="start" type="date"></div>
+<div class="field"><label for="until">Last day, if it ends</label><input id="until" type="date"></div></div>
+<div id="hints" aria-live="polite"></div>
+</form>
+<div class="show">
+<h3>1. Send this to the people who write the program</h3>
+<pre class="wrap" id="message" tabindex="0"></pre>
+<div class="row"><button type="button" data-copy="message">Copy</button><a class="go" id="mail" href="mailto:">Open in my mail program</a></div>
+<h3>2. Remind yourself</h3>
+<p id="calendar-says"></p>
+<div class="row"><a class="go" id="calendar" download="last-day.ics" href="#calendar" hidden>Save the entry for my calendar</a></div>
+<h3>3. If your team uses Standing Rule: the page</h3>
+<pre class="wrap" id="page" tabindex="0"></pre>
+<div class="row"><button type="button" data-copy="page">Copy</button></div>
+<p class="small">Your developers save it as <code>records/RULE-1.md</code>, choose the number and put a comment above the code that follows it. <a href="docs/start.html">How</a></p>
+</div>
+</div>
+</div></section>
+<section class="band dark"><div class="in two">
+<div><h2>What this can't tell you</h2></div>
+<p class="lead" style="margin:0">Whether your program follows the rule. This page doesn't see any program. Somebody has to look, and the three questions in the message ask for exactly that.</p>
+</div></section>
+</main>
+<script src="write.js" defer></script>

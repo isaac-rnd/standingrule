@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 372" width="800" height="372" font-family="system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="14.5" role="img">
+<title>Pages, confirmations and comments in the code go into one program. It answers the build, the reviewer, coding agents and people.</title>
+<style>.p{fill:#fff}.i{fill:#14110f}.s{fill:#57504b}.l{stroke:#14110f;fill:none;stroke-width:2}.b{fill:#f3f0ec}.r{fill:#c3200f}.w{fill:#fff}.h{font-weight:700}@media(prefers-color-scheme:dark){.p{fill:#16110f}.i{fill:#f6f1ec}.s{fill:#b9afa7}.l{stroke:#f6f1ec}.b{fill:#2a211d}.r{fill:#9c1a0c}}</style>
+<rect class="p" width="800" height="372"/>
+<g><rect class="b" x="8" y="30" width="236" height="84"/><text class="i h" x="24" y="62">Pages</text><text class="s" x="24" y="88">records/, written or imported</text></g>
+<g><rect class="b" x="8" y="144" width="236" height="84"/><text class="i h" x="24" y="176">Confirmations</text><text class="s" x="24" y="202">rules.lock, the owner's yes</text></g>
+<g><rect class="b" x="8" y="258" width="236" height="84"/><text class="i h" x="24" y="290">Code</text><text class="s" x="24" y="316">a comment: rule: RET-2101</text></g>
+<path class="l" d="M244 72H282V186H320M244 186H320M244 300H282V186"/>
+<rect class="r" x="320" y="116" width="160" height="140"/><text class="w h" x="400" y="170" text-anchor="middle" font-size="19">standingrule</text><text class="w" x="400" y="197" text-anchor="middle">one file, no model,</text><text class="w" x="400" y="218" text-anchor="middle">no network</text>
+<path class="l" d="M480 186H518V48H548M518 140H548M518 186V232H548M518 232V324H548"/>
+<g><rect class="b" x="548" y="12" width="244" height="72"/><text class="i h" x="564" y="42">lint: the build</text><text class="s" x="564" y="66">rules that ended or changed</text></g>
+<g><rect class="b" x="548" y="104" width="244" height="72"/><text class="i h" x="564" y="134">review: the pull request</text><text class="s" x="564" y="158">rules touched, places left</text></g>
+<g><rect class="b" x="548" y="196" width="244" height="72"/><text class="i h" x="564" y="226">sync: coding agents</text><text class="s" x="564" y="250">files they load by path</text></g>
+<g><rect class="b" x="548" y="288" width="244" height="72"/><text class="i h" x="564" y="318">explain, report: people</text><text class="s" x="564" y="342">one rule, or all on a page</text></g>
+</svg>

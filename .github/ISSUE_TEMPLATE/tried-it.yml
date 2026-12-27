@@ -1,0 +1,27 @@
+name: I tried it with something new
+description: Another build server, a real Confluence or Jira, another coding agent, a team at work
+body:
+  - type: markdown
+    attributes:
+      value: The list of what nobody has tried yet is in docs/results.md. Results that went wrong are the most useful ones. Everybody can read this page, so please no names, rules or numbers of your company.
+  - type: input
+    id: what
+    attributes:
+      label: What did you try it with?
+      placeholder: GitLab 18, Jira Cloud, a team of six for four weeks
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened?
+      description: What worked, what didn't, what you had to change
+    validations:
+      required: true
+  - type: checkboxes
+    id: clean
+    attributes:
+      label: Before you send it
+      options:
+        - label: I have removed names, rules and numbers of my company
+          required: true

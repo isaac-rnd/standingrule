@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "standingrule"
+description = "Business rules, the code that follows them, and the day they end: connected for people, build servers and coding agents."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "site/fonts/LICENSES.txt"]
+requires-python = ">=3.10"
+dependencies = []
+dynamic = ["version"]
+keywords = ["business rules", "decision records", "traceability", "code review", "coding agents"]
+
+[project.scripts]
+standingrule = "standingrule.cli:main"
+standingrule-connect = "standingrule_connect.__main__:main"
+standingrule-mine = "standingrule_mine.__main__:main"
+
+[tool.setuptools]
+packages = ["standingrule", "standingrule_connect", "standingrule_mine"]
+
+[tool.setuptools.package-data]
+standingrule = ["shop/**/*", "LICENSE"]
+standingrule_connect = ["LICENSE"]
+standingrule_mine = ["LICENSE"]
+
+[tool.setuptools.dynamic]
+version = { attr = "standingrule.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

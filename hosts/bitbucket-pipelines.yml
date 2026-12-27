@@ -1,0 +1,20 @@
+image: python:3.13
+definitions:
+  steps:
+    - step: &rules
+        name: business-rules
+        clone: { depth: full }
+        script:
+          - |
+            set -eu
+            if [ -z "${BITBUCKET_PR_DESTINATION_BRANCH:-}" ]; then sh tools/standingrule-check.sh; exit; fi
+            git fetch -q origin "+refs/heads/$BITBUCKET_PR_DESTINATION_BRANCH:refs/remotes/origin/rules-target"
+            T=$(git rev-parse --verify refs/remotes/origin/rules-target)
+            git show "$T:tools/standingrule-check.sh" > /tmp/standingrule-check.sh 2>/dev/null || cp tools/standingrule-check.sh /tmp/standingrule-check.sh
+            sh /tmp/standingrule-check.sh "$T"
+        artifacts: [rules-review.md]
+pipelines:
+  pull-requests:
+    '**': [ step: *rules ]
+  custom:
+    rules-weekly: [ step: *rules ]     # give it a schedule under Pipelines > Schedules

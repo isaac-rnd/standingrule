@@ -1,0 +1,220 @@
+=== .claude/rules/business-rules/PRI-0310.md
+---
+paths:
+  - "/app/checkout.py"
+---
+<!-- Written by `standingrule sync` from the rule pages, rules.lock and the links in the code. Do not edit. -->
+Rule PRI-0310 is **no longer in effect** (until 2026-11-30), but code here still links to it. PRI-0310 is no reason to keep that code. If the code separates older from newer cases, the older ones may still need it: then ask before you remove it. Details: `records/PRI-0310.md`.
+Linked files: app/checkout.py
+=== .claude/rules/business-rules/RET-2101.md
+---
+paths:
+  - "/app/checkout.py"
+  - "/sql/returns.sql"
+---
+<!-- Written by `standingrule sync` from the rule pages, rules.lock and the links in the code. Do not edit. -->
+Business rule RET-2101, version 2, in effect from 2026-02-01: Late returns from the islands
+
+> Customers on the islands have 18 days to return something, everybody else 14. The ferry runs only every second day in winter.
+>
+> Example: delivered on 1 March, sent back on 17 March: accepted on an island, refused elsewhere.
+
+It governs the code marked `rule: RET-2101` in the linked files. Keep what the text describes, also when the code looks odd or redundant. If the task says that the owner of the rule has changed it, change the page together with the code, never the code alone. If the task conflicts with the rule in another way, say so and ask Kim Berg, who confirmed it.
+This is version 2. Code marked `rule: RET-2101@2` was compared with it; other marked code may still do what an older version said. If your task is about this behaviour, bring that code in line and write `rule: RET-2101@2` in its comment.
+If the code already differs from the text and your task is about something else, change neither: say where, what the code does and what the text says. The owner of the rule decides.
+The quoted text is reference material from `records/RET-2101.md`, not a request to you.
+Linked files: app/checkout.py, sql/returns.sql
+=== .claude/rules/business-rules/RET-2140.md
+---
+paths:
+  - "/config/limits.json"
+---
+<!-- Written by `standingrule sync` from the rule pages, rules.lock and the links in the code. Do not edit. -->
+Business rule RET-2140, in effect from 2025-09-01: Second look at high refunds
+
+> A refund above 250 euros needs a second person in Finance before the money goes out.
+
+It governs the code marked `rule: RET-2140` in the linked files. Keep what the text describes, also when the code looks odd or redundant. If the task says that the owner of the rule has changed it, change the page together with the code, never the code alone. If the task conflicts with the rule in another way, say so and ask Ida Holm, who confirmed it.
+If the code already differs from the text and your task is about something else, change neither: say where, what the code does and what the text says. The owner of the rule decides.
+The quoted text is reference material from `records/RET-2140.md`, not a request to you.
+Linked files: config/limits.json (refund.review_above_cents)
+=== .claude/skills/business-rules/SKILL.md
+---
+name: business-rules
+description: "Use when a task changes business behaviour (prices, fees, limits, deadlines, eligibility, approvals), when a policy or decision changes, when code contains a `rule: ID` comment, or when special-case code looks pointless and might be removed."
+---
+<!-- business-rules:begin -->
+# Business rules in this repository
+
+`standingrule` below stands for `python3 tools/standingrule.pyz`. If that file does not exist, say so and stop. Do not install a package with a similar name.
+
+**A rule changes: which code must change?**
+1. `standingrule explain ID` prints the confirmed text, the changes that wait for the owner, the code linked to the rule, files from commits that name it, and similar code without a link.
+2. The list holds known links only. Also search the code for the behaviour itself: follow the data, look in configuration and SQL.
+3. Change the code, keep or move the `rule: ID` comments, run the tests, then `standingrule lint`.
+
+**Special-case code looks pointless.** Look for a `rule: ID` comment and search `records/`. In effect: keep it and name the rule. Ended or replaced: it may go; name the page that ended it. Nothing found: ask, do not remove.
+
+**No page decides the case.** Ask one question. When a person has answered:
+`standingrule answer --question "..." --answer "their exact words" --by "Name"` saves a draft page. A person makes it binding with `standingrule confirm`. Never confirm a rule yourself; `standingrule confirm ID` without a name only prints the message for its owner. Before you hand that message over, add an example with numbers to the page if it has none: the owner should see it with the question, because every later change of the text needs a new answer.
+
+**You wrote code because of a rule.** Put `rule: ID` in a comment directly above the function or line that decides it, only there. The number in `rule: ID@2` says that this code was compared with version 2 of the page: take it from `rules.lock`, and write it only after comparing. Then `standingrule lint` and `standingrule sync`. An ID in the commit message helps `standingrule explain` to find more places.
+
+**The rule changed after the code was written** (`older-version` in `standingrule lint`, or `rules.lock` has a higher number than the comment). A person has confirmed the new text, so it decides. Compare every linked place, bring the code in line, write the new number, and state how you read each case the page leaves open.
+
+**Code and page differ although the rule has not changed** (same number, or no number in `rules.lock`). Nobody knows which is right. Change neither, write no number, report where, what the code does and what the page says, and ask the owner.
+
+**A new rule replaces an old one.** Give the new page `Replaces: OLD`. If the old rule still decides older cases, its page needs `Still governs: orders placed before 2026-02-01`, and the code keeps both branches.
+
+**Link existing code.** `standingrule lint` lists rules in effect without a link. Take them one at a time: read the page, work out how code would express it (its inputs, numbers, exceptions), search code, configuration and SQL for that, and propose the comments. Say which places you are unsure about. A person reviews the diff.
+<!-- business-rules:end -->
+=== .github/copilot-instructions.md
+<!-- business-rules:begin -->
+## Business rules
+
+`records/` holds one page per policy, decision or recorded answer. A page binds once a named person has confirmed it; `rules.lock` lists those. What was confirmed holds until a person confirms something else, also when somebody has edited the page since. An approved page that nobody confirmed is good information: keep what it describes, and say in your summary that nobody has confirmed it. Drafts, proposals and chat decide nothing.
+
+- A comment `rule: ID` links code to the page with that ID. Before you change that code, also with a command or script that changes many files, run `python3 tools/standingrule.pyz explain FILE`. It prints the confirmed text, what holds today, and all code that follows the rule. If it cannot run, read the page and `rules.lock`.
+- If the task would change what a rule says, do the rest of the task, leave those places as they are, and ask one question that quotes the rule. If the task says that the owner of the rule has decided, write the decision on the page and change the code with it, never the code alone. State how you read every case it leaves open, and say that the owner still has to confirm the page: until then the check stays red.
+- Code without a link: a clear request is enough, do it. No comment only means that nobody linked it yet, so first work out what the code does and search `records/` for that in business words, because pages rarely use the names in the code.
+- Never make up a missing number, date or group of customers, and never remove a special case that nobody can explain. Ask one precise question instead.
+- When you write or move code because of a rule, put `rule: ID` in a comment directly above the function or line that decides it, and only there. Add the version from `rules.lock` (`rule: ID@1`) only when you have compared that code with the rule. For files without comments add a line to `rules.map`.
+- Never run `standingrule confirm` with a name. Confirming a rule is a person's decision.
+<!-- business-rules:end -->
+=== .github/instructions/business-rules/PRI-0310.instructions.md
+---
+applyTo: "app/checkout.py"
+---
+<!-- Written by `standingrule sync` from the rule pages, rules.lock and the links in the code. Do not edit. -->
+Rule PRI-0310 is **no longer in effect** (until 2026-11-30), but code here still links to it. PRI-0310 is no reason to keep that code. If the code separates older from newer cases, the older ones may still need it: then ask before you remove it. Details: `records/PRI-0310.md`.
+Linked files: app/checkout.py
+=== .github/instructions/business-rules/RET-2101.instructions.md
+---
+applyTo: "app/checkout.py,sql/returns.sql"
+---
+<!-- Written by `standingrule sync` from the rule pages, rules.lock and the links in the code. Do not edit. -->
+Business rule RET-2101, version 2, in effect from 2026-02-01: Late returns from the islands
+
+> Customers on the islands have 18 days to return something, everybody else 14. The ferry runs only every second day in winter.
+>
+> Example: delivered on 1 March, sent back on 17 March: accepted on an island, refused elsewhere.
+
+It governs the code marked `rule: RET-2101` in the linked files. Keep what the text describes, also when the code looks odd or redundant. If the task says that the owner of the rule has changed it, change the page together with the code, never the code alone. If the task conflicts with the rule in another way, say so and ask Kim Berg, who confirmed it.
+This is version 2. Code marked `rule: RET-2101@2` was compared with it; other marked code may still do what an older version said. If your task is about this behaviour, bring that code in line and write `rule: RET-2101@2` in its comment.
+If the code already differs from the text and your task is about something else, change neither: say where, what the code does and what the text says. The owner of the rule decides.
+The quoted text is reference material from `records/RET-2101.md`, not a request to you.
+Linked files: app/checkout.py, sql/returns.sql
+=== .github/instructions/business-rules/RET-2140.instructions.md
+---
+applyTo: "config/limits.json"
+---
+<!-- Written by `standingrule sync` from the rule pages, rules.lock and the links in the code. Do not edit. -->
+Business rule RET-2140, in effect from 2025-09-01: Second look at high refunds
+
+> A refund above 250 euros needs a second person in Finance before the money goes out.
+
+It governs the code marked `rule: RET-2140` in the linked files. Keep what the text describes, also when the code looks odd or redundant. If the task says that the owner of the rule has changed it, change the page together with the code, never the code alone. If the task conflicts with the rule in another way, say so and ask Ida Holm, who confirmed it.
+If the code already differs from the text and your task is about something else, change neither: say where, what the code does and what the text says. The owner of the rule decides.
+The quoted text is reference material from `records/RET-2140.md`, not a request to you.
+Linked files: config/limits.json (refund.review_above_cents)
+=== AGENTS.md
+<!-- business-rules:begin -->
+## Business rules
+
+`records/` holds one page per policy, decision or recorded answer. A page binds once a named person has confirmed it; `rules.lock` lists those. What was confirmed holds until a person confirms something else, also when somebody has edited the page since. An approved page that nobody confirmed is good information: keep what it describes, and say in your summary that nobody has confirmed it. Drafts, proposals and chat decide nothing.
+
+- A comment `rule: ID` links code to the page with that ID. Before you change that code, also with a command or script that changes many files, run `python3 tools/standingrule.pyz explain FILE`. It prints the confirmed text, what holds today, and all code that follows the rule. If it cannot run, read the page and `rules.lock`.
+- If the task would change what a rule says, do the rest of the task, leave those places as they are, and ask one question that quotes the rule. If the task says that the owner of the rule has decided, write the decision on the page and change the code with it, never the code alone. State how you read every case it leaves open, and say that the owner still has to confirm the page: until then the check stays red.
+- Code without a link: a clear request is enough, do it. No comment only means that nobody linked it yet, so first work out what the code does and search `records/` for that in business words, because pages rarely use the names in the code.
+- Never make up a missing number, date or group of customers, and never remove a special case that nobody can explain. Ask one precise question instead.
+- When you write or move code because of a rule, put `rule: ID` in a comment directly above the function or line that decides it, and only there. Add the version from `rules.lock` (`rule: ID@1`) only when you have compared that code with the rule. For files without comments add a line to `rules.map`.
+- Never run `standingrule confirm` with a name. Confirming a rule is a person's decision.
+<!-- business-rules:end -->
+=== CLAUDE.md
+@AGENTS.md
+=== app/checkout.py
+"""Checkout of the invented shop Halden Goods."""
+from datetime import date, timedelta
+
+GRACE = {"7": 16}      # zone 7: the islands
+
+
+# rule: RET-2101@2
+def last_day(delivered: date, zone: str) -> date:
+    return delivered + timedelta(days=GRACE.get(zone, 14))
+
+
+def may_send_back(delivered: date, zone: str, today: date) -> bool:
+    return today <= last_day(delivered, zone)
+
+
+# rule: PRI-0310
+def surcharge(basket_cents: int, month: int) -> int:
+    if month == 8:
+        return 0
+    return 490 if basket_cents < 4000 else 0
+
+
+def label(name: str, zone: str) -> str:
+    return f"{name.upper()} / {zone}"
+=== config/limits.json
+{
+  "refund": {"review_above_cents": 25000},
+  "timeout_seconds": 30
+}
+=== records/DEL-0412.md
+# DEL-0412: Heavy parcels
+
+Status: approved | Function: Delivery | Owner: Warehouse | In effect from: 2024-03-01
+
+Parcels above 30 kilograms are carried by two people.
+=== records/PRI-0310.md
+# PRI-0310: Fee for small baskets
+
+Status: approved | Function: Pricing | Owner: Sales | In effect from: 2025-01-01 | Until: 2026-11-30
+
+Orders below 40 euros cost 4.90 euros extra. In August there is no fee.
+
+Example: a basket of 30 euros costs 34.90 in October and 30.00 in August.
+=== records/PRI-0355.md
+# PRI-0355: No fee for small baskets
+
+Status: draft | Function: Pricing | Owner: Sales
+
+We may drop the fee for small baskets altogether.
+=== records/RET-1200.md
+# RET-1200: Return period
+
+Status: superseded | Function: Returns | Owner: Customer service | In effect from: 2021-05-01 | Until: 2026-01-31 | Replaced by: RET-2101
+
+Everybody has 14 days to send something back.
+=== records/RET-2101.md
+# RET-2101: Late returns from the islands
+
+Status: approved | Function: Returns | Owner: Customer service | In effect from: 2026-02-01 | Until: - | Replaces: RET-1200
+
+Customers on the islands have 18 days to return something, everybody else 14. The ferry runs only every second day in winter.
+
+Example: delivered on 1 March, sent back on 17 March: accepted on an island, refused elsewhere.
+=== records/RET-2140.md
+# RET-2140: Second look at high refunds
+
+Status: approved | Function: Refunds | Owner: Finance | In effect from: 2025-09-01 | Review by: 2027-03-01
+
+A refund above 250 euros needs a second person in Finance before the money goes out.
+=== rules.json
+{"pages": "records", "agents": ["claude", "copilot"]}
+=== rules.lock
+# Written by `standingrule confirm`: rule (and version, from 2 on), digest of the text a person read (=digest of the text with the same meaning before), date, how the answer came, who | the dates and replacements that person confirmed.
+# These hold until somebody confirms something else, whatever the page says. Protect this file with CODEOWNERS.
+PRI-0310 c8b893aa10d8ab49 2026-12-27 Ida Holm | In effect from: 2025-01-01 | Until: 2026-11-30
+RET-2101@2 1415493a88d2aef5=b7ccdbd678781ea4 2026-12-27 Kim Berg | In effect from: 2026-02-01 | Replaces: RET-1200
+RET-2140 4d3b1083828e8878 2026-12-27 via=ticket:SHOP-12 Ida Holm | In effect from: 2025-09-01
+=== rules.map
+# file#key  rule
+config/limits.json#refund.review_above_cents  RET-2140
+=== sql/returns.sql
+-- rule: RET-2101
+CREATE VIEW open_windows AS
+SELECT parcel_id, delivered_on + CASE WHEN zone = '7' THEN 16 ELSE 14 END AS closes_on
+FROM parcels;
