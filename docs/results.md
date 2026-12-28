@@ -1,5 +1,8 @@
 # What was measured
 
+> [!NOTE]
+> **In short:** links helped a small, cheap model and made no difference for a strong one. They don't predict forgotten files. The safest reasons to use this tool need no model: the day a rule ends, who confirmed what, and the table for reviewers.
+
 Most of this was tested on invented code and pages, never in a company. Plans, limits and predictions were written down before each run. Unless stated otherwise a small, cheap model (Claude Haiku 5.5) did the work, one fresh session per case. The first numbers come from the time before this repository began, when the tool had another name. The texts for agents have been rewritten since, so the tests that depend on them ran once more with the present version; those numbers are marked "present". Tasks, raw results and scripts are in a private repository, so for now you have to take our word for them. What you can repeat is the program and its tests.
 
 ## In one table
@@ -81,7 +84,7 @@ The workflow that `init` writes ran on GitHub with invented pull requests. Red a
 
 * any team, any company, any real rule, any time saved
 * whether owners answer
-* whether a model in GitHub Copilot keeps to the rules, or one in another program than Claude Code
+* whether a model in GitHub Copilot, Codex or another program than Claude Code keeps to the rules. Of Copilot and Codex only the [program was tried](agents.md#what-we-have-tried), without its model
 * whether an approval makes the check green on GitHub. Only the refusal was tried
 * the weekly run on GitHub by its schedule. Its script was run by hand. GitHub's documentation says that it switches off schedules in public repositories after 60 days without activity
 * Confluence and Jira with a real account. The connector was run against servers of our own that answer as the documentation says
