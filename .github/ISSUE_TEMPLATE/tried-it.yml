@@ -1,5 +1,6 @@
 name: I tried it with something new
 description: Another build server, a real Confluence or Jira, another coding agent, a team at work
+assignees: ["isaac-rnd"]
 body:
   - type: markdown
     attributes:

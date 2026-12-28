@@ -1,5 +1,6 @@
 name: It should have told me, or it shouldn't have
 description: A finding that was wrong, late or missing, or a message you had to read twice
+assignees: ["isaac-rnd"]
 body:
   - type: markdown
     attributes:

@@ -1,5 +1,8 @@
 blank_issues_enabled: true
 contact_links:
+  - name: How do I ...?
+    url: https://isaac-rnd.github.io/standingrule/docs/start.html
+    about: Six steps, with what you should see after each. Still stuck? Open an issue, any of these forms is fine.
   - name: A security hole
     url: https://github.com/isaac-rnd/standingrule/security/advisories/new
     about: Please report it here, where only the maintainers can read it.

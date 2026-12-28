@@ -1,0 +1,51 @@
+name: Ask for a feature
+description: Something Standing Rule should be able to do
+labels: ["enhancement"]
+assignees: ["isaac-rnd"]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you for the idea! Two or three sentences are enough. Everybody can read this page, so please replace the names, rules and numbers of your company with invented ones.
+  - type: textarea
+    id: situation
+    attributes:
+      label: What were you trying to do?
+      description: The situation, not the solution. What happened, who was missing what?
+      placeholder: A price changed, and nobody told the team that maintains the till.
+    validations:
+      required: true
+  - type: textarea
+    id: wish
+    attributes:
+      label: What should Standing Rule do then?
+      placeholder: Name the other repositories that follow the same rule.
+    validations:
+      required: true
+  - type: dropdown
+    id: tool
+    attributes:
+      label: What do you work with?
+      multiple: true
+      options:
+        - Claude Code
+        - GitHub Copilot
+        - OpenAI Codex
+        - Cursor, Gemini CLI, Zed or another coding agent
+        - No coding agent
+        - GitHub
+        - GitLab, Bitbucket, Azure or Jenkins
+        - Confluence or Jira
+  - type: checkboxes
+    id: more
+    attributes:
+      label: If it gets built
+      options:
+        - label: I would try it before it is released
+        - label: You may name me with my GitHub name in the changelog
+  - type: checkboxes
+    id: clean
+    attributes:
+      label: Before you send it
+      options:
+        - label: I have removed names, rules and numbers of my company
+          required: true
