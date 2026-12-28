@@ -1,5 +1,8 @@
 # Design, decisions, failure modes
 
+> [!NOTE]
+> **In short:** pages and confirmations live in Git, a comment links them to the code, and one program without a model or network checks the connection. The weak points stand under [failure modes](#failure-modes).
+
 ## The idea
 
 Business rules live in pages; the code that implements them rarely names them. `standingrule` connects the two with a comment, checks the connection without a model, and puts the rule in front of a coding agent when it opens the file.

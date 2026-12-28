@@ -21,13 +21,14 @@ On your own computer: `standingrule lint` for everything, `standingrule lint --b
 
 Errors fail the build, warnings and notices don't. `--strict` makes warnings fail as well.
 
+### Errors: the build stops
+
 | Finding | Level | Meaning |
 |---|---|---|
 | `ended-rule` | error | the rule is over and the code still links to it. Change the code, or write on the page which old cases it still governs |
 | `unknown-rule` | error | the comment names a rule that has no page. Often a typing error |
 | `page-missing` | error | somebody confirmed the rule and its page is gone |
 | `unconfirmed-change` | error, pull request only | page and linked code change together and nobody has confirmed the new page |
-| `code-only` | notice, pull request only | the code changed and the rule didn't, with the confirmed sentence next to the changed line. Does the code still do that? |
 | `confirmation-lost` | error, pull request only | the main branch holds a confirmation that this branch doesn't know. Merge the main branch first |
 | `version-clash` | error, pull request only | this branch and the main branch use one version number for two texts, or the number goes back. The owner confirms once more. As a warning: code was marked with a number that meant another text in this branch |
 | `not-approved` | error, only with `--approvals` | the person named in `rules.lock` has not approved this text in the pull request |
@@ -36,6 +37,12 @@ Errors fail the build, warnings and notices don't. `--strict` makes warnings fai
 | `page-broken` | error | a page holds marks of a merge conflict, or characters that people can't see |
 | `hidden-text` | error on confirmed pages, else warning | the page holds a comment or something else that a wiki doesn't show and agents read |
 | `agent-files` | error, or warning | error: a file for agents says something that no page and no confirmation explains, or is a symbolic link. Warning: such files are missing or out of date; run `standingrule sync` |
+
+### Warnings and notices: worth a look
+
+| Finding | Level | Meaning |
+|---|---|---|
+| `code-only` | notice, pull request only | the code changed and the rule didn't, with the confirmed sentence next to the changed line. Does the code still do that? |
 | `older-version` | warning | the rule has changed and nobody has compared this code with the new text |
 | `unknown-version` | warning | the comment names a version that doesn't exist |
 | `unconfirmed` | warning | code follows a page that nobody has confirmed |

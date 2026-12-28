@@ -43,3 +43,5 @@ A folder with one page per decision, one paragraph for the agent and the rule's 
 | 3, 4 | work as usual. Note every alarm, every question an agent asked, every rule somebody would have missed | at least one real catch, or three owners who want to keep the list |
 
 Stop otherwise. The limits are proposals too; change them before you start, not afterwards. Pages and comments keep their value without the tool, and [removing it](start.md#leaving) takes a minute.
+
+**Next:** [set it up](start.md), or begin [without the tool](without-the-tool.md)

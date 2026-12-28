@@ -1,5 +1,7 @@
 # Every day
 
+Once it is set up there is little to do: work as usual, and the rule comes to you. This page says what happens when, and what to do when a rule changes.
+
 | Situation | What happens |
 |---|---|
 | Somebody opens linked code with an agent | the confirmed rule is loaded, with [exceptions](agents.md) |
@@ -49,3 +51,5 @@ Page and code may change in one pull request. The check stays red until the owne
 One rule per page. The exceptions on the same page. One example with numbers, on the border. An owner who is a function, not a person: people move on. The end date, if there is one.
 
 What a page can hold is described under [formats](formats.md).
+
+**Next:** [the check and its findings](check.md), or [commands](commands.md)

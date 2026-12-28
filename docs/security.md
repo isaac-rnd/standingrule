@@ -1,5 +1,8 @@
 # Security
 
+> [!NOTE]
+> **In short:** no network, no model, no credentials, no dependencies. It writes only the files named below and never your code. What you have to do yourself is [protect who may confirm a rule](#what-to-protect).
+
 `standingrule` is a command-line program of about 3,500 lines of Python with no dependencies. It opens no network connection, calls no model, sends no telemetry and needs no credentials. It reads the repository, runs Git commands that only read (`ls-files`, `ls-tree`, `log`, `diff`, `show`, `merge-base`, `rev-parse`), and writes only the files listed below. The script for build servers also merges the target branch into the build server's own copy if the service hasn't done so.
 
 The [connector](connect.md) is a separate program with its own rules, because it uses the network and a token. It sends the token only to Atlassian Cloud and GitHub themselves; any other address is refused before anything is sent.

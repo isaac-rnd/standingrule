@@ -79,3 +79,5 @@ This is what reviewers see when somebody changes 16 days to 21:
 ## What it doesn't do
 
 It doesn't check that the program is right. It doesn't notice when two pages contradict each other. It doesn't know rules that nobody wrote down; a [separate program](mine.md) can look for hints of those in a log of decisions.
+
+**Next:** [write down one rule](https://isaac-rnd.github.io/standingrule/write.html). It takes three minutes

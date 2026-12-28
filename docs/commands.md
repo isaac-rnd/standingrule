@@ -1,6 +1,22 @@
 # Commands
 
-`standingrule` stands for `python3 tools/standingrule.pyz`, on Windows `py tools/standingrule.pyz`. Every command takes `--help` and `--root FOLDER`. Exit codes: 0 fine, 1 the check found errors, 2 nothing done or a question left open.
+`standingrule` stands for `python3 tools/standingrule.pyz`, on Windows `py tools/standingrule.pyz`.
+
+## The five you need
+
+| You want to | Command |
+|---|---|
+| see it run | `standingrule demo` |
+| know the rules behind a file | `standingrule explain app/checkout.py` |
+| know what is missing or wrong | `standingrule lint` |
+| ask the owner of a rule, and record the yes | `standingrule confirm RET-2101` |
+| bring the files for agents up to date | `standingrule sync` |
+
+Nothing here changes your code. The last column of the next table says which files a command writes.
+
+## All commands
+
+Every command takes `--help` and `--root FOLDER`. Exit codes: 0 fine, 1 the check found errors, 2 nothing done or a question left open.
 
 | Command | What it does | Writes |
 |---|---|---|
