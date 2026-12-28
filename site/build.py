@@ -56,6 +56,10 @@ def markdown(text: str, link=lambda href: href, anchors: bool = False, base: int
             t.attrSet("id", slug(tokens[i + 1].content, seen))
         if t.type in ("heading_open", "heading_close") and base:
             t.tag = f"h{min(6, int(t.tag[1]) + base)}"
+        if t.type == "blockquote_open" and (m := re.match(r"\[!(\w+)\]\n", tokens[i + 2].content)):                # > [!NOTE], as GitHub draws it
+            t.attrSet("class", "box " + m[1].lower())
+            t.attrSet("data-t", {"TIP": "Tip", "WARNING": "Careful", "IMPORTANT": "Important"}.get(m[1], "Good to know"))
+            tokens[i + 2].children = tokens[i + 2].children[2:]
         if t.type == "table_open":
             t.attrSet("class", "stack")
             heads = []
@@ -196,7 +200,7 @@ def frame(title: str, about: str, body: str, path: str, up: str = "", bar: bool 
 <meta name="description" content="{E(about)}">
 <link rel="canonical" href="{SITE}{path}">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(about)}"><meta property="og:type" content="website"><meta property="og:url" content="{SITE}{path}">
-<meta property="og:image" content="{SITE}preview.png"><meta property="og:image:alt" content="A tear-off calendar shows 1 December. This code follows a rule that ended on 30 November."><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="{SITE}preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A small ferry sails at sunset on a line of code. Beside it stands: Stop deleting ferries. Know why a line of code is there, before somebody deletes it."><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{up}icon.svg" type="image/svg+xml">
 <link rel="preload" href="{up}fonts/title.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{up}style.css">
@@ -207,8 +211,8 @@ def frame(title: str, about: str, body: str, path: str, up: str = "", bar: bool 
 {body.replace('{{menu}}', head)}
 <footer><div class="in">
 <div><p><b>Standing Rule {__version__}</b>, {__released__}</p><p>First public version. No outside person has reviewed it, and no company has used it yet. Please try to break it.</p></div>
-<ul><li><a href="{REPO}">Source code</a></li><li><a href="{REPO}/issues">Tell us what went wrong</a></li><li><a href="{REPO}/security">Report a security hole</a></li><li><a href="{REPO}/blob/main/LICENSE">Licence: Apache 2.0</a></li><li><a href="{up}llms.txt">Text for agents</a></li></ul>
-<div><p>Program, tests and most of these texts were written by AI coding agents under the direction of one person.</p><p>This site sets no cookies, counts nobody and loads nothing from other hosts. GitHub, which serves it, records the IP addresses of visitors.</p></div>
+<ul><li><a href="{REPO}">Source code</a></li><li><a href="{REPO}/issues/new?template=feature-request.yml">Ask for a feature</a></li><li><a href="{REPO}/issues/new?template=wrong-finding.yml">Tell us what went wrong</a></li><li><a href="{REPO}/security">Report a security hole</a></li><li><a href="{REPO}/blob/main/LICENSE">Licence: Apache 2.0</a></li><li><a href="{up}llms.txt">Text for agents</a></li></ul>
+<div><p>Made and maintained by <a href="https://github.com/isaac-rnd">Isaac</a>. Program, tests and most of these texts were written by AI coding agents under Isaac’s direction. Not affiliated with Anthropic, GitHub or OpenAI.</p><p>This site sets no cookies, counts nobody and loads nothing from other hosts. GitHub, which serves it, records the IP addresses of visitors.</p></div>
 </div></footer>
 <script src="{up}site.js"></script>
 </body>
@@ -234,12 +238,12 @@ def doc_link(href: str) -> str:
 
 def docs() -> dict[str, tuple[str, str]]:
     names = {n: t for group in MENU.values() for n, t in group.items()}
-    assert set(names) == {f.stem for f in (ROOT / "docs").glob("*.md")}, "the menu does not name every page in docs/"
+    assert set(names) == {f.stem for f in (ROOT / "docs").glob("*.md") if f.stem != "README"}, "the menu does not name every page in docs/"
     out = {}
     for name, short in names.items():
         text = (ROOT / "docs" / f"{name}.md").read_text(encoding="utf-8")
         title = text.split("\n")[0].removeprefix("# ")
-        plain = re.sub(r"\]\([^)]*\)|[\[*`]", "", next(x for x in text.split("\n")[1:] if x and x[0] not in "#|`<"))
+        plain = re.sub(r"\]\([^)]*\)|[\[*`]", "", next(x for x in text.split("\n")[1:] if x and x[0] not in "#|<>" and not x.startswith("```")))
         menu = "".join(f"<b>{group}</b>" + "".join(f'<a href="{n}.html"{" aria-current=page" if n == name else ""}>{t}</a>' for n, t in pages.items()) for group, pages in MENU.items())
         body = f'<div class="book"><aside><details><summary>All pages</summary><nav aria-label="Documentation">{menu}</nav></details></aside><main id="main"><article>{markdown(text, doc_link, anchors=True)}<p class="small"><a href="{REPO}/blob/main/docs/{name}.md">This page on GitHub</a></p></article></main></div>'
         out[f"docs/{name}.html"] = (frame(f"{title} – Standing Rule", plain[:200], body, f"docs/{name}.html", "../"), plain)
@@ -253,7 +257,7 @@ def build() -> dict[str, int]:
     values = {**hero(s["days"]), **owner(s["owner"]), **stranger(s["stranger"]), **pull_request(s["pull_request"]), **sources(s["sources"]), "repo": REPO,
               "links36": dots(36), "history30": dots(30), "pages26": dots(26)}
     write = lambda name, text: ((OUT / name).parent.mkdir(parents=True, exist_ok=True), (OUT / name).write_text(text, encoding="utf-8", newline="\n"))
-    write("index.html", frame("Standing Rule: the day a business rule ends", "Connects business rules, the code that follows them and the day they end. For people, build servers and coding agents. One file, no account, no network, no model.", fill("index.html", values), "", bar=False))
+    write("index.html", frame("Standing Rule: know why a line of code is there", "Ties a line of code to the decision behind it: who owns it, who confirmed it, until when it holds. For coding agents, pull requests and people. One file, no account, free and open source.", fill("index.html", values), "", bar=False))
     write("demos.html", frame("Demos – Standing Rule", "Decide as the owner of a rule, open a pull request, import wiki pages. The check, the tables and the texts for agents were printed by the real program.", fill("demos.html", values), "demos.html"))
     write("write.html", frame("Write down one rule – Standing Rule", "For people who own business rules: three fields make a message to your developers, a calendar entry for the last day and a page for the repository. Nothing leaves your browser.", fill("write.html", values), "write.html"))
     write("404.html", frame("Not found – Standing Rule", "This page does not exist.", '<main id="main" class="band"><div class="in"><h1>This page is not here.</h1><p class="lead">Perhaps it has moved. All pages start from <a href="' + SITE + '">the front page</a>.</p></div></main>', "404.html", SITE.removeprefix("https://isaac-rnd.github.io")))
@@ -266,7 +270,7 @@ def build() -> dict[str, int]:
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}{p}</loc></url>" for p in ("", "demos.html", "write.html", *pages)) + "</urlset>\n")
     write(".nojekyll", "")
     shutil.copy(ROOT / "docs" / "flow.svg", OUT / "docs" / "flow.svg")
-    for name in ("style.css", "site.js", "write.js", "icon.svg", "preview.png"):
+    for name in ("style.css", "site.js", "write.js", "icon.svg", "preview.jpg", "film.jpg", "film.mp4"):
         if (HERE / name).exists():
             shutil.copy(HERE / name, OUT / name)
     shutil.copytree(HERE / "fonts", OUT / "fonts")

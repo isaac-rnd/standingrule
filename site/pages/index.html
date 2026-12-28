@@ -1,9 +1,54 @@
-<div class="day" data-demo data-is="2026-12-01">
+<div class="sea">
 {{menu}}
 <main id="main" class="in">
 <div>
-<h1><span data-when="2026-12-01">This code follows a rule that ended on 30 November.</span><span data-when="2026-11-30" hidden>This code follows a rule. Today is its last day.</span></h1>
-<p>Somebody in the business decides a rule, a program follows it, and one day the rule is over. Standing Rule tells you when your software still follows it, and tells your coding agents what holds.</p>
+<h1>Stop deleting ferries.</h1>
+<p>Somewhere in your software there is a line that nobody can explain. One day a developer or a coding agent deletes it. Then you learn what it was for.</p>
+<p><strong>Standing Rule ties the line to the decision behind it:</strong> who owns it, who confirmed it, and until when it holds.</p>
+<p class="buttons"><a class="go full" href="#try">Try it in one minute</a><a class="go" href="#how">How it works</a></p>
+<p class="small">Works with Claude Code, GitHub Copilot and Codex. On Linux, macOS and Windows. Free and open source.</p>
+</div>
+<div id="film"><video controls preload="none" playsinline poster="film.jpg" width="864" height="1080" aria-label="The film: Stop deleting ferries, 76 seconds, with English subtitles in the picture"><source src="film.mp4" type="video/mp4"><a href="film.mp4">The film, 76 seconds</a></video>
+<details><summary>What happens in the film</summary><p>A small ferry sails on one line of code: if zone equals 7, days plus 2. A coding agent wants to delete it. Nobody knows why it is there, so it goes, and the parcel falls into the water. That 2 was a ferry: in winter the ferry to the islands runs only every second day, so customers there get two more days. Then a comment ties the line to its rule, a command shows the reason, Claude Code, GitHub Copilot and Codex get to know it, a pull request lists the rules it touches, and a weekly check turns red when a rule has ended.</p></details></div>
+</main>
+</div>
+
+<section class="band" id="how"><div class="in">
+<h2>How it works</h2>
+<p class="lead">Three small things, all of them plain text in your repository.</p>
+<div class="three steps">
+<div><h3>A page says what holds</h3><p>One short text per rule, with its owner and its dates. Write it, or fetch it from a wiki or tracker. <a href="docs/connect.html">Which ones were tried</a></p><pre class="wrap"><code>RET-2101: Late returns from the islands
+Owner: Customer service
+
+Customers on the islands have 16 days to send something back, everybody else 14.</code></pre></div>
+<div><h3>A comment says where</h3><p>It stands above the few lines that decide the case, in any language that has comments. Other files are named in a list.</p><pre><code><span class="rule"># rule: RET-2101</span>
+def last_day(delivered, zone):
+    days = 14
+    if zone == 7:
+        days += 2</code></pre></div>
+<div><h3>The owner says yes</h3><p>The tool writes the message, you send it. What a named person confirmed holds until a named person confirms something else.</p><pre><code>1. Yes, this is right.
+2. No, it has to be different: ...
+3. This is not my rule.</code></pre></div>
+</div>
+<h3 class="then">And then everybody knows it</h3>
+<div class="three plain">
+<div><p><strong>Your coding agent</strong> sees the owner’s words when it works on that code.</p></div>
+<div><p><strong>Every pull request</strong> lists the rules it touches, and the known places that were not changed.</p></div>
+<div><p><strong>A weekly check</strong> turns red when a rule has ended and code still follows it.</p></div>
+</div>
+</div></section>
+
+<section class="band dark" id="try"><div class="in two">
+<div><h2>Try it in one minute</h2><p class="lead">You need Python 3.10 or newer and Git. No account, nothing to install. It writes an invented shop into a temporary folder, checks it and shows three commands to try. The rule about the ferry is in there.</p><p class="small">On Windows write <code>curl.exe</code> instead of <code>curl</code> and <code>py</code> instead of <code>python3</code>.</p></div>
+<div><pre id="start" class="wrap"><code>curl -LO {{repo}}/releases/latest/download/standingrule.pyz
+python3 standingrule.pyz demo</code></pre><p class="buttons"><button type="button" data-copy="start" hidden>Copy</button><a class="go" href="docs/start.html">Set it up in your project</a></p></div>
+</div></section>
+
+<div class="day" data-demo data-is="2026-12-01">
+<div class="in">
+<div>
+<h2><span data-when="2026-12-01">This code follows a rule that ended on 30 November.</span><span data-when="2026-11-30" hidden>This code follows a rule. Today is its last day.</span></h2>
+<p>Many rules end on a day that nobody remembers. This is another rule of the same invented shop. The check looks at everything once a week and finds it.</p>
 </div>
 <div class="wall">
 {{calendar}}
@@ -13,24 +58,20 @@
 {{code}}
 {{check}}
 </div>
-</main>
+</div>
 </div>
 
 <section class="band"><div class="in">
-<h2>One comment holds it together</h2>
-<div class="three">
-<div><h3>A page says what holds</h3><p>One short text per rule, in your repository, with its owner and its dates. It can come from a wiki or a tracker. <a href="docs/connect.html">Which ones were tried</a></p><pre><code>Owner: Sales
-Until: 2026-11-30
-
-Orders below 40 euros cost
-4.90 euros extra.</code></pre></div>
-<div><h3>A comment says where</h3><p>It stands above the few lines that decide the case, in any language that has comments. Other files are named in a list.</p><pre><code><span class="rule"># rule: PRI-0310</span>
-def surcharge(basket, month):
-    ...</code></pre></div>
-<div><h3>A person says yes</h3><p>The owner gets a message with the text and three possible answers. What a named person confirmed holds until a named person confirms something else.</p><pre><code>1. Yes, this is right.
-2. No, it has to be different: ...
-3. This is not my rule.</code></pre></div>
-</div>
+<h2>Works with your coding agent</h2>
+<div class="wide" style="margin-top:22px"><table class="stack">
+<thead><tr><th>Agent</th><th>How the rule gets there</th><th>What we have tried</th></tr></thead>
+<tbody>
+<tr><td data-l="Agent"><strong>Claude Code</strong></td><td data-l="How the rule gets there">by itself, when it opens linked code</td><td data-l="What we have tried">measured with the real program and model</td></tr>
+<tr><td data-l="Agent"><strong>GitHub Copilot</strong></td><td data-l="How the rule gets there">through instruction files for exactly the linked code</td><td data-l="What we have tried">its command line finds every file. Whether the model follows them: not tried</td></tr>
+<tr><td data-l="Agent"><strong>OpenAI Codex</strong></td><td data-l="How the rule gets there"><code>AGENTS.md</code> tells it to ask for the rule before it changes linked code</td><td data-l="What we have tried">the real program passes on the instruction, and the rule after asking. Whether the model follows them: not tried</td></tr>
+<tr><td data-l="Agent">Cursor, Gemini CLI, Zed and others</td><td data-l="How the rule gets there">also through <code>AGENTS.md</code></td><td data-l="What we have tried">by their documentation</td></tr>
+</tbody></table></div>
+<p style="margin-top:20px"><a class="go" href="docs/agents.html">More about coding agents</a></p>
 </div></section>
 
 <section class="band dark"><div class="in">
@@ -43,7 +84,7 @@ def surcharge(basket, month):
 <section class="band"><div class="in">
 <h2>Three people, three questions</h2>
 <div class="three">
-<div><h3>May I delete this odd line?</h3><p><strong>You write the code.</strong> Your coding agent gets the confirmed text at the moment it opens the file: Claude Code by itself, GitHub Copilot according to its documentation, others through <code>AGENTS.md</code>. Every pull request lists the rules it touches and the known places that were not changed.</p><p><a class="go" href="docs/start.html">Set it up</a></p><p class="small">Rules that change by the thousand, or one place per rule? <a href="docs/need.html">Then you don't need this.</a></p></div>
+<div><h3>May I delete this odd line?</h3><p><strong>You write the code.</strong> Your coding agent gets the confirmed text when it works on that file. Every pull request lists the rules it touches and the known places that were not changed.</p><p><a class="go" href="docs/start.html">Set it up</a></p><p class="small">Rules that change by the thousand, or one place per rule? <a href="docs/need.html">Then you don't need this.</a></p></div>
 <div><h3>Does the program do what I decided?</h3><p><strong>You own a rule.</strong> You answer a message now and then, by mail, chat or phone. You need no account and no Git. “I am not sure” is a good answer. When your rule has ended and the program still follows it, your developers are told within a week.</p><p><a class="go" href="write.html">Write down one rule</a></p><p class="small">It takes three minutes and no tool. Or <a href="demos.html#owner">answer a message</a>, or read <a href="docs/owners.html">what owners do</a>.</p></div>
 <div><h3>Who decided this, and when?</h3><p><strong>You answer for the whole.</strong> One page shows which rules ended, which nobody has confirmed, and which dates are coming. It is a file you can send by mail. Nothing is sent anywhere by itself.</p><p><a class="go" href="report.html">Open an example</a></p><p class="small">Check the <a href="docs/architects.html">design and its failure modes</a> and the <a href="docs/security.html">security page</a> first.</p></div>
 </div>
@@ -69,10 +110,3 @@ def surcharge(basket, month):
 <p style="margin-top:28px">So the safest reasons to use this are the ones that need no model: the end of a rule, who confirmed what, and the table for reviewers. All cases were invented or came from open source projects. No company has used it yet. <a href="docs/results.html">All numbers and what was not tried</a></p>
 </div></section>
 
-<section class="band dark"><div class="in two">
-<div><h2>See it run in one minute</h2><p class="lead">You need Git and Python 3.10 or newer. No account, no network, no model, nothing to install. It writes an invented shop into a temporary folder and checks it.</p><p class="small">On Windows write <code>py</code> instead of <code>python3</code>.</p></div>
-<div><pre id="start"><code>git clone {{repo}}
-cd standingrule
-python3 build_pyz.py
-python3 dist/standingrule.pyz demo</code></pre><button type="button" data-copy="start" hidden>Copy</button></div>
-</div></section>
